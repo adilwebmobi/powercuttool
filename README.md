@@ -1,117 +1,70 @@
-# OpenCutList by L'Air du Bois
+# PowerCutTool
 
-**OpenCutList** is a [SketchUp](http://www.sketchup.com) Extension for automating the generation of a parts list, computing cutting diagrams, printing labels and generating cost and weight reports for woodworking projects.
+**PowerCutTool** is a [SketchUp](https://www.sketchup.com) extension for furniture and casegoods production. It turns a SketchUp model into parts lists, cutting diagrams, labels and cost reports, and adds tools to check a job and fit handles before it goes to the workshop.
 
-![OpenCutList](docs/img/capture-parts-list.jpg)
+It is a modified version of [**OpenCutList**](https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension) by **L'Air du Bois**, and is not an official OpenCutList release. Inside SketchUp it still appears under the name **OpenCutList**.
 
-![OpenCutList](docs/img/capture-cutting-diagrams.jpg)
+> [!WARNING]
+> This version is based on OpenCutList **8.0.0-lab**, which is still in development. Test it on a copy of your model before using it for production. The tools added by PowerCutTool have automated tests, but have not yet been validated inside SketchUp.
 
-![OpenCutList](docs/img/capture-nesting.jpg)
+![Parts list](docs/img/capture-parts-list.jpg)
 
-![OpenCutList](docs/img/capture-exploded-views.jpg)
+![Cutting diagrams](docs/img/capture-cutting-diagrams.jpg)
 
-![OpenCutList](docs/img/capture-estimate.jpg)
+## Added by PowerCutTool
 
-![OpenCutList](docs/img/capture-labels.jpg)
+| Tool | What it does |
+|---|---|
+| **Production Check** | Lists problems before nesting: missing materials, non-standard thicknesses, parts larger than the sheet, missing edge banding, duplicate parts and more. Click a row to select the parts, or export the list to CSV for Excel. |
+| **Place Handles** | Places or replaces handles on many doors and drawer fronts at once, with the position and edge gaps you choose. |
+| **Remove Handles** | Removes them again. |
 
-## Download and Install
+They are in the menu **Extensions > OpenCutList**, in English only. Read the [Production Tools guide](docs/03-production-tools.md) for the rules, options and limits.
 
-The signed ***.rbz** package is available from the [dist](dist) folder or from its official [Trimble Extension Warehouse](https://extensions.sketchup.com/en) page:
+## Included from OpenCutList
 
-https://extensions.sketchup.com/extension/00f0bf69-7a42-4295-9e1c-226080814e3e/opencutlist
+- **Parts list** by material, with edge banding, veneers and hardware
+- **Cutting diagrams** for sheets and bars, including nesting of irregular shapes and grain direction
+- **Labels**, **cost and weight reports** and **exploded views**
+- **Smart tools** to draw, build, stretch, paint, orient and export parts
+- **Exports**, including DXF
 
-## Supported Languages
+![Nesting](docs/img/capture-nesting.jpg)
 
-**OpenCutList** is available in French, English, German, Russian, Italian, Portuguese, Spanish, Polish, Czech, Vietnamese, Ukrainian, Dutch, Simplified Chinese, Serbian and Hungarian. Experimental versions of Arabic and Hebrew are also available, although without RTL interface. The interface language of **OpenCutList** can be selected independently of the language version of SketchUp. 
+![Labels](docs/img/capture-labels.jpg)
 
-Translators or reviewers can join us on [OpenCutList Localize](https://localize.opencutlist.org/) and actively participate in improving the quality of the translations.
+## Install
 
-## Supported Units
+Requires **SketchUp 2017 or later**, on Windows or macOS.
 
-In addition to the selected SketchUp unit, **OpenCutList** works with dimensions of solid wood, panels and dimensional lumber in fractional inches, even if the selected SketchUp units are metric and vice versa.
+1. Download [`ladb_opencutlist.rbz`](dist/ladb_opencutlist.rbz).
+2. In SketchUp, open **Extension Manager** and click **Install Extension**.
+3. Choose the downloaded file, then restart SketchUp.
 
-## FAQ
+Before you install:
 
-A few frequently asked questions are listed in the [FAQ](https://docs.opencutlist.org/support/frequently-asked-questions).
+- It **replaces** the official OpenCutList if you have it: the two cannot be installed side by side.
+- Do not use OpenCutList's built-in updater. It installs the official version, without the PowerCutTool tools. If that happens, install the file above again.
+- The Extension Warehouse only offers the official OpenCutList, not PowerCutTool.
 
-## Documentation
+## Units
 
-[Documentation](https://docs.opencutlist.org/) for **OpenCutList** is available.
+Dimensions follow the units of your SketchUp model. Fractional inches and metric are both supported.
 
-## Tutorials
+## Help
 
-There are a number of great videos on YouTube about using **OpenCutList** for woodworking projects.
+- PowerCutTool tools: [Production Tools guide](docs/03-production-tools.md)
+- Everything else: [OpenCutList documentation](https://docs.opencutlist.org/) and [FAQ](https://docs.opencutlist.org/support/frequently-asked-questions)
+- Building from source: [developer documentation](docs/00-index.md)
 
-- 🇫🇷&nbsp;&nbsp;**Boris Beaulant** | [Conférence de présentation OpenCutList au salon Habitat et Bois - Epinal 2019](https://www.youtube.com/watch?v=gW0FrYRItoc)
-- 🇫🇷&nbsp;&nbsp;**José Das Neves** | [OpenCutList: Extension pour faire son devis, débit et calepinage dans SketchUp - Part01](https://www.youtube.com/watch?v=HsjndYJvqvs)
-- 🇩🇪&nbsp;&nbsp;**Heiko Rech** | [VLOG \#30 - Stücklisten und Zuschnittpläne in SketchUp erstellen](https://www.youtube.com/watch?v=dLoiFJI9LGQ)
-- 🇩🇪&nbsp;&nbsp;**Johannes Boernsen** | [OpenCutList: Automatische Schnittpläne und Materiallisten mit Sketchup erstellen](https://www.youtube.com/watch?v=55jhInrVzJU)
-- 🇩🇪&nbsp;&nbsp;**Bastelpause** | [PERFEKTE Stückliste und Zuschnittpläne mit OpenCutList in SketchUp](https://www.youtube.com/watch?v=0hnhiksHr7g)
-- 🇩🇪&nbsp;&nbsp;**Tolzi** | [Opencutlist plugin (Sketchup)](https://www.youtube.com/watch?v=drI0vk2F_kI)
-- 🇺🇸&nbsp;&nbsp;**FollowAndrew** | [Generate Cut-list Woodworking 3D SketchUp](https://www.youtube.com/watch?v=yrex6zLv66I)
-- 🇺🇸&nbsp;&nbsp;**MasterSketchUp** | [The Best SketchUp CutList Plugin | OpenCutList](https://www.youtube.com/watch?v=8f_R9Gzs4gU)
-- 🇬🇧&nbsp;&nbsp;**Firebird Interiors** | [Cutlists made easy! (Sketchup For Fitted Furniture Makers Part 6)](https://www.youtube.com/watch?v=wswN3mEtsCI)
-- 🇬🇧&nbsp;&nbsp;**Strawbyte Workshop** | [Use Cutting Lists for Fast Cabinet Making with SketchUp and Open Cutting List (OCL)](https://www.youtube.com/watch?v=1P13BBYvap0)
-- 🇵🇱&nbsp;&nbsp;**Jarek Ostaszewksi** | [SU11. SketchUp: automatyczna lista elementów i formatek do pocięcia (BOM)](https://www.youtube.com/watch?v=VpPKP2xRbB4)
-- 🇨🇴&nbsp;&nbsp;**Guillermo Digital Artist** | [Plugin para despiece en SketchUp OpenCutList gratis en español](https://www.youtube.com/watch?v=CLakxzqhbSo)
-- 🇪🇸&nbsp;&nbsp;**Ab Ovo Estudio** | [¡Como hacer una lista de piezas y de corte de un mueble en Sketchup!](https://www.youtube.com/watch?v=bTy0m1buLCo)
-- 🇪🇨&nbsp;&nbsp;**Lar7 Estudio** | [OPTIMIZADOR DE CORTES CON CANTOS PARA MELAMINA EN SKETCHUP PLUGIN](https://www.youtube.com/watch?v=0TB7NLR-uJk)
-- 🇪🇨&nbsp;&nbsp;**Melamina Ecuador** | [Despiece de melamina con OPEN CUT LIST 2021](https://www.youtube.com/watch?v=bCjrL6VMEaA)
-- 🇧🇷&nbsp;&nbsp;**Marceneria Provençal** | [Projetos e planos de corte com OpenCutList no SketchUp](https://www.youtube.com/watch?v=4eUKo0Shp4g)
-- 🇷🇺&nbsp;&nbsp;**Chipovan** | [Проба создания стола в SketchUp 2019 и OpenCutList](https://www.youtube.com/watch?v=_wPXOvkwYfs)
-- 🇷🇺&nbsp;&nbsp;**volkov.project** | [Как сделать раскрой и посчитать материал](https://www.youtube.com/watch?v=j0bclvCNjg4)
-- 🇧🇬&nbsp;&nbsp;**AECO Space** | [Master your SketchUp | SketchUp Woodwork Plugin](https://www.youtube.com/watch?v=dt3CcXmRqy0)
+Please do not report problems with the PowerCutTool tools to the OpenCutList team.
 
-## Contributors
+## Credits
 
-### Code Contributors
-
-This project exists thanks to all the people who contribute.
-<a href="https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension/graphs/contributors"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/contributors.svg?width=890&button=false" /></a>
-
-### Financial Contributors
-
-[How to become a financial contributor](https://opencollective.com/lairdubois-opencutlist-sketchup-extension/contribute) and help us sustain our community.
-
-Thank you to all our supporters! 🙏
-
-#### Individuals
-
-[![OpenCutList Backers](https://opencollective.com/lairdubois-opencutlist-sketchup-extension/backers.svg?width=890&limit=100&button=false)](https://opencollective.com/lairdubois-opencutlist-sketchup-extension#backers) ... and many many more!
-
-#### Organizations
-
-Support this project with your organization. Your logo will show up here with a link to your website.
-
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/0/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/0/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/1/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/1/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/2/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/2/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/3/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/3/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/4/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/4/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/5/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/5/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/6/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/6/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/7/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/7/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/8/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/8/avatar.svg"></a>
-<a href="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/9/website"><img src="https://opencollective.com/lairdubois-opencutlist-sketchup-extension/organization/9/avatar.svg"></a>
-
-## Code Signing Policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-The Windows native libraries (`*.dll`) shipped with OpenCutList are built from this repository by GitHub Actions and signed through SignPath.
-
-Team roles:
-- Committers and reviewers: [Members team](https://github.com/orgs/lairdubois/people)
-- Approvers: [Owners](https://github.com/orgs/lairdubois/people?query=role%3Aowner)
-
-Privacy policy: OpenCutList only connects to [lairdubois.fr](https://www.lairdubois.fr) to check for updates and to [Open Collective](https://opencollective.com/lairdubois-opencutlist-sketchup-extension) to display sponsorship information. No personal data or model content is transferred to any networked system unless specifically requested by the user.
+PowerCutTool exists thanks to **OpenCutList**, created by [L'Air du Bois](https://www.lairdubois.fr) and its [contributors](https://github.com/lairdubois/lairdubois-opencutlist-sketchup-extension/graphs/contributors). If it is useful to you, please [support the original project](https://opencollective.com/lairdubois-opencutlist-sketchup-extension/contribute).
 
 ## License
 
-This code is under the **GNU GPLv3 license**.
+**GNU GPLv3**, like OpenCutList. [Read the license](LICENSE).
 
-[Read the license](LICENSE).
-
-## Documentation for Developers
-
-[Read the documentation](docs/00-index.md).
+Changes from OpenCutList 8.0.0-lab (December 2026): added Production Check, Place Handles and Remove Handles in `src/ladb_opencutlist/ruby/production`, with their menu entries in `ruby/plugin.rb`, their tests and guide, and this README.
