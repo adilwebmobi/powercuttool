@@ -1073,6 +1073,8 @@ module Ladb::OpenCutList
         end
 
       end
+      require_relative 'production/production_menu'
+      ProductionMenu.setup(submenu) { _assert_not_zzz }
       submenu.add_separator
       submenu.add_item(get_i18n_string('core.menu.item.reset_dialog_position')) {
         tabs_dialog_reset_position if _assert_not_zzz
