@@ -22,13 +22,17 @@ function rubyCallCommand(command, params, callback) {
 
 function rubyCommandCallback(id, encodedResponse) {
     const callback = commandCallbacks[id];
-    if (typeof callback == 'function') {
-        const response = encodedResponse ? JSON.parse(Base64.decode(encodedResponse)) : {};
-        callback(response);
+    try {
+        if (typeof callback == 'function') {
+            const response = encodedResponse ? JSON.parse(Base64.decode(encodedResponse)) : {};
+            callback(response);
+        }
+    } finally {
+        // Always release the queue: a throwing callback would otherwise block every following command
         commandCallbacks[id] = null;
+        commandRunning = false;
+        shiftCommandCallStack();
     }
-    commandRunning = false;
-    shiftCommandCallStack();
 }
 
 function shiftCommandCallStack() {
@@ -50,7 +54,7 @@ const eventCallbacks = {};
 function addEventCallback(event, callback) {
     if (typeof callback == 'function') {
         let events;
-        if ($.isArray(event)) {
+        if (Array.isArray(event)) {
             events = event;
         } else {
             events = [ event ];
@@ -68,7 +72,7 @@ function addEventCallback(event, callback) {
 
 function removeEventCallback(event, callback) {
     let events;
-    if ($.isArray(event)) {
+    if (Array.isArray(event)) {
         events = event;
     } else {
         events = [ event ];
@@ -115,7 +119,7 @@ function setDialogContext(type, encodedParams) {
         dialog_params: params,
         webgl_available: webglAvailable
     }, function (response) {
-        $('body')['ladbDialog' + type.capitalize()](response);
+        $('body')['ladbDialog' + type.charAt(0).toUpperCase() + type.slice(1)](response);
         rubyCallCommand('core_dialog_ready');
     });
 

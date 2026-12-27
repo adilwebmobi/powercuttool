@@ -262,6 +262,8 @@ LadbAbstractTab.prototype.appendModalInside = function (id, twigFile, renderPara
             that.dialog.setupPopovers(that._$modal);
         })
         .on('hidden.bs.modal', function () {
+            $('select', that._$modal)
+                .selectpicker('destroy');
             $(this)
                 .data('bs.modal', null)
                 .remove();
@@ -328,7 +330,7 @@ LadbAbstractTab.prototype.registerCommand = function (command, block) {
     if (typeof block === 'function') {
         this._commands[command] = block;
     } else {
-        alert('Action\'s block must be a function');
+        this.dialog.notify('Action\'s block must be a function', 'error');
     }
 };
 
@@ -347,7 +349,7 @@ LadbAbstractTab.prototype.executeCommand = function (command, parameters, callba
         }
 
     } else {
-        alert('Command ' + command + ' not found');
+        this.dialog.notify('Command ' + command + ' not found', 'error');
     }
 };
 
